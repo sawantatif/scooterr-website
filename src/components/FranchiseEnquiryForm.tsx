@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, LoaderCircle, ShieldCheck } from "lucide-react";
-import { apiUrl } from "@/lib/site-paths";
+import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 
 type FormFields = {
   fullName: string;
@@ -27,10 +26,8 @@ const fieldClass =
 
 export default function FranchiseEnquiryForm() {
   const [form, setForm] = useState(initialForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const submissionLock = useRef(false);
 
   const updateField = (
     event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -38,34 +35,19 @@ export default function FranchiseEnquiryForm() {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submissionLock.current) return;
 
-    submissionLock.current = true;
-    setIsSubmitting(true);
-    setErrorMessage("");
-
-    try {
-      const response = await fetch(apiUrl("/api/franchise"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const result: { success?: boolean; message?: string } = await response.json();
-
-      if (!response.ok || !result.success) {
-        setErrorMessage(result.message || "We couldn't submit your enquiry. Please try again.");
-        return;
-      }
-
-      setIsSubmitted(true);
-    } catch {
-      setErrorMessage("A network error occurred. Please check your connection and try again.");
-    } finally {
-      submissionLock.current = false;
-      setIsSubmitting(false);
+    const digits = form.phone.replace(/\D/g, "");
+    const phone =
+      digits.startsWith("91") && digits.length === 12 ? digits.slice(2) : digits;
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      setErrorMessage("Please enter a valid 10-digit Indian mobile number.");
+      return;
     }
+
+    setErrorMessage("");
+    setIsSubmitted(true);
   };
 
   return (
@@ -108,15 +90,10 @@ export default function FranchiseEnquiryForm() {
               Thank You for Your Interest!
             </h2>
             <p className="mt-3 text-lg font-bold text-[#075C35]">
-              We will contact you soon.
+              Your form is complete.
             </p>
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
-              Your franchise enquiry has been successfully submitted. Our SCOOTERR
-              team will review your details and get in touch to discuss the
-              partnership opportunity.
-            </p>
-            <p className="mt-3 text-sm font-medium text-slate-500">
-              We look forward to connecting with you!
+              This is a demo form. Your details were not sent or saved.
             </p>
             <Link
               href="/"
@@ -242,24 +219,14 @@ export default function FranchiseEnquiryForm() {
               <div className="flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex max-w-md items-start gap-2 text-xs leading-5 text-slate-500">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#075C35]" />
-                  Your details will only be used to contact you about this partnership enquiry.
+                  Demo only: details are not sent or saved.
                 </p>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#075C35] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#053820] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#075C35] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#053820]"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <LoaderCircle className="h-4 w-4 animate-spin" />
-                      Sending enquiry...
-                    </>
-                  ) : (
-                    <>
-                      Submit Franchise Enquiry
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
+                  Submit Franchise Enquiry
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </form>

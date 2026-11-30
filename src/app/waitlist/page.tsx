@@ -14,7 +14,6 @@ import {
   Clock
 } from "lucide-react";
 import { playPowerHum, playTechClick } from "@/utils/sound";
-import { apiUrl } from "@/lib/site-paths";
 
 export default function WaitlistPage() {
   const [formData, setFormData] = useState({
@@ -25,13 +24,10 @@ export default function WaitlistPage() {
     category: "Delivery Rider (Swiggy/Zomato/Blinkit/Zepto)",
     fleetSize: "",
     notes: "",
-    honeypot: "",
   });
 
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [confirmedId, setConfirmedId] = useState("");
-  const [isDuplicate, setIsDuplicate] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -66,7 +62,7 @@ export default function WaitlistPage() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
 
@@ -88,35 +84,10 @@ export default function WaitlistPage() {
       return;
     }
 
-    setStatus("loading");
     playTechClick(500, 0.08);
-
-    try {
-      const res = await fetch(apiUrl("/api/waitlist"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          phone: cleanPhone,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        setStatus("success");
-        setConfirmedId(data.id || `SCT-${Date.now().toString().slice(-6)}`);
-        setIsDuplicate(!!data.duplicate);
-        triggerCelebration();
-        playPowerHum();
-      } else {
-        setStatus("error");
-        setErrorMessage(data.message || "Failed to submit waitlist registration. Please retry.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMessage("Network error occurred. Please try again or reach us at info@ferryautomotive.in");
-    }
+    setStatus("success");
+    triggerCelebration();
+    playPowerHum();
   };
 
   return (
@@ -191,23 +162,20 @@ export default function WaitlistPage() {
 
                   <div className="space-y-2">
                     <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#075C35]">
-                      Registration Confirmed
+                      Demo Form Complete
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A]">
-                      {isDuplicate ? "Welcome Back to SCOOTERR!" : "You're on the Priority List!"}
+                      Thanks for your interest!
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                      Thank you for joining SCOOTERR — Farrrr...Se Nikal Jao. A confirmation dispatch has been logged and sent to <strong>info@ferryautomotive.in</strong>.
+                      Your form is complete. This demo does not send or save your details.
                     </p>
                   </div>
 
-                  {/* Confirmation Badge */}
+                  {/* Selected interest */}
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 inline-block max-w-sm w-full">
-                    <span className="text-[10px] uppercase text-slate-500 font-mono block">Your Registration ID</span>
-                    <span className="text-2xl font-black text-[#075C35] font-mono tracking-widest block mt-0.5">
-                      {confirmedId}
-                    </span>
-                    <span className="text-[11px] text-slate-600 mt-1 block">
+                    <span className="text-[10px] uppercase text-slate-500 font-mono block">Your selected interest</span>
+                    <span className="text-sm font-bold text-[#075C35] block mt-1">
                       Category: {formData.category.split("(")[0]}
                     </span>
                   </div>
@@ -230,7 +198,6 @@ export default function WaitlistPage() {
                           category: "Delivery Rider (Swiggy/Zomato/Blinkit/Zepto)",
                           fleetSize: "",
                           notes: "",
-                          honeypot: "",
                         });
                       }}
                       className="px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm text-slate-700 font-bold transition-colors"
@@ -246,21 +213,8 @@ export default function WaitlistPage() {
                       Join the SCOOTERR Waitlist
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Fill out your details to get priority rollout updates in Mumbai.
+                      Preview the waitlist form. Demo entries are not sent or saved.
                     </p>
-                  </div>
-
-                  {/* Honeypot field (hidden from real users for spam bots) */}
-                  <div className="hidden">
-                    <label>Do not fill this</label>
-                    <input
-                      type="text"
-                      name="honeypot"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={formData.honeypot}
-                      onChange={handleChange}
-                    />
                   </div>
 
                   {/* Full Name */}
@@ -396,20 +350,10 @@ export default function WaitlistPage() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={status === "loading"}
-                    className="w-full py-4 rounded-full bg-[#075C35] hover:bg-[#053820] text-white font-black text-sm sm:text-base shadow-lg shadow-[#075C35]/20 hover:scale-[1.01] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-4 rounded-full bg-[#075C35] hover:bg-[#053820] text-white font-black text-sm sm:text-base shadow-lg shadow-[#075C35]/20 hover:scale-[1.01] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
                   >
-                    {status === "loading" ? (
-                      <span className="flex items-center gap-2">
-                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                        <span>Confirming Registration...</span>
-                      </span>
-                    ) : (
-                      <>
-                        <Sparkles className="w-4 h-4 text-emerald-300" />
-                        <span>Claim Priority Waitlist Spot</span>
-                      </>
-                    )}
+                    <Sparkles className="w-4 h-4 text-emerald-300" />
+                    <span>Submit Demo Registration</span>
                   </button>
 
                 </form>

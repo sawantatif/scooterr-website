@@ -6,7 +6,7 @@ import FranchiseEnquiryForm from "@/components/FranchiseEnquiryForm";
 export const metadata: Metadata = {
   title: "Become a SCOOTERR Franchise Partner",
   description:
-    "Explore franchise and business partnership opportunities with SCOOTERR. Share your details and our team will be in touch.",
+    "Explore franchise and business partnership opportunities with SCOOTERR through a demo form. Form details are not sent or stored.",
 };
 
 export default function FranchisePage() {
@@ -26,8 +26,8 @@ export default function FranchisePage() {
               <span className="text-[#075C35]">Franchise Partner</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Be part of the growing electric mobility ecosystem. Share your details
-              with us and explore business opportunities with SCOOTERR.
+              Be part of the growing electric mobility ecosystem. Explore business
+              opportunities with SCOOTERR through this demo form.
             </p>
             <a
               href="#franchise-enquiry"

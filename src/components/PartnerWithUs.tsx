@@ -7,12 +7,10 @@ import {
   Store, 
   Handshake, 
   Send, 
-  CheckCircle2, 
-  AlertCircle,
+  CheckCircle2,
   ArrowRight
 } from "lucide-react";
 import { playTechClick, playPowerHum } from "../utils/sound";
-import { apiUrl } from "@/lib/site-paths";
 
 export default function PartnerWithUs() {
   const [partnerType, setPartnerType] = useState<"fleet" | "business">("fleet");
@@ -24,8 +22,7 @@ export default function PartnerWithUs() {
     phone: "",
   });
 
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -38,33 +35,10 @@ export default function PartnerWithUs() {
     playTechClick(540, 0.04);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("loading");
-    setErrorMessage("");
-
-    try {
-      const res = await fetch(apiUrl("/api/partner"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          partnerType,
-        }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setStatus("success");
-        playPowerHum();
-      } else {
-        setStatus("error");
-        setErrorMessage(data.message || "Something went wrong. Please check your details.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMessage("Network error. Please try again or reach us at info@ferryautomotive.in");
-    }
+    setStatus("success");
+    playPowerHum();
   };
 
   return (
@@ -219,10 +193,10 @@ export default function PartnerWithUs() {
                 
                 <div className="space-y-1">
                   <h4 className="text-xl sm:text-2xl font-black text-[#0F172A]">
-                    Enquiry received!
+                    Form complete
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong>{formData.contactPerson}</strong>. We will contact you soon.
+                    Thanks, <strong>{formData.contactPerson}</strong>. This demo does not send or save your details.
                   </p>
                 </div>
 
@@ -239,7 +213,7 @@ export default function PartnerWithUs() {
                     }}
                     className="px-5 py-2.5 rounded-full bg-[#075C35] hover:bg-[#053820] text-white text-xs font-bold transition-all shadow-sm"
                   >
-                    Send Another Enquiry
+                    Try Another Demo
                   </button>
                 </div>
               </div>
@@ -312,30 +286,13 @@ export default function PartnerWithUs() {
                   </div>
                 </div>
 
-                {status === "error" && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2 text-red-700 text-xs">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{errorMessage}</span>
-                  </div>
-                )}
-
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  disabled={status === "loading"}
-                  className="w-full py-3.5 rounded-xl bg-[#075C35] hover:bg-[#053820] text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[#075C35] hover:bg-[#053820] text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                 >
-                  {status === "loading" ? (
-                    <span className="flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Submitting...</span>
-                    </span>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Enquiry</span>
-                    </>
-                  )}
+                  <Send className="w-4 h-4" />
+                  <span>Complete Demo Form</span>
                 </button>
 
               </form>

@@ -25,8 +25,8 @@
 - **Hero Experience:** Directly inspired by the high-tech EV reference aesthetic with radiant emerald neon backdrops, matte dark scooter hardware, floating glassmorphic dock, right-side pagination indicators, and interactive clickable tech hotspots (Tires/Regen, Smart Cockpit, Safety Lumens, Dual Swappable Battery Bay).
 - **Web Audio Feedback:** Subtle, futuristic synthesizers that produce tactile sound cues on button clicks and hotspot interactions (with a 1-click mute/unmute toggle in the navbar).
 - **Interactive ROI Calculator:** Real-time comparison between petrol ICE costs (at ₹104/L Mumbai rates) and SCOOTERR battery swapping, highlighting direct monthly profits and CO₂ emissions offset.
-- **B2B Partner Portal:** Direct intake system for commercial delivery fleets (Zomato, Swiggy, Zepto, Blinkit) and real estate station hosts.
-- **Dedicated `/waitlist` Page:** Fully validated registration flow with spam protection (honeypots), Indian 10-digit mobile verification, instant `canvas-confetti` fireworks, and transactional email routing.
+- **B2B Partner Portal:** Partnership overview and demo enquiry forms for delivery fleets and station hosts.
+- **Dedicated `/waitlist` Page:** Front-end validated registration flow with Indian 10-digit mobile verification and instant `canvas-confetti` fireworks.
 
 ---
 
@@ -53,8 +53,7 @@
 - **Motion:** Framer Motion
 - **Icons:** Lucide React
 - **Celebration:** Canvas Confetti
-- **Email:** Resend API integration (to `info@ferryautomotive.in`)
-- **Data Persistence:** Cloudflare Durable Objects for waitlist and partner submissions, plus transactional email alerts
+- **Forms:** Front-end-only demo forms. They validate input and show confirmation but do not send or store submitted details.
 
 ---
 
@@ -66,34 +65,25 @@ npm install
 ```
 
 ### 2. Run locally
-Run the API Worker and website in separate terminals:
 ```bash
-npm run worker:dev
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000). To test form email delivery, create `worker/.dev.vars` with your Resend key:
-```env
-RESEND_API_KEY=re_your_api_key_here
-```
+Open [http://localhost:3000](http://localhost:3000).
 
 ### 3. Build the static site
 ```bash
 npm run build
 ```
-The export is written to `out/`. The deployment workflow sets the GitHub Pages base path and API URL automatically.
+The export is written to `out/`. The deployment workflow sets the GitHub Pages base path and public URL automatically.
 
 ## 🚀 GitHub Pages Deployment
 
-The workflow at `.github/workflows/deploy.yml` deploys the static Next.js export to GitHub Pages on every push to `main`. It also deploys the form API to Cloudflare Workers because GitHub Pages cannot run Next.js POST route handlers.
+The workflow at `.github/workflows/deploy.yml` deploys the static Next.js export to GitHub Pages on every push to `main`.
 
 1. In GitHub, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
-2. Add these repository Actions secrets under **Settings → Secrets and variables → Actions**:
-   - `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to deploy Workers.
-   - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
-   - `RESEND_API_KEY` — the Resend key used for form notification emails.
-3. Push to `main` or run **Deploy SCOOTERR to GitHub Pages** manually from the Actions tab.
+2. Push to `main` or run **Deploy SCOOTERR to GitHub Pages** manually from the Actions tab. No deployment secrets are required.
 
-The workflow builds for `https://sawantatif.github.io/scooterr-website`; update the base path and public URL in the workflow if the repository name or Pages URL changes. Do not commit credentials.
+The workflow builds for `https://sawantatif.github.io/scooterr-website`; update the base path and public URL in the workflow if the repository name or Pages URL changes. The forms are demo-only and do not send or store information.
 
 ---
 
@@ -101,7 +91,6 @@ The workflow builds for `https://sawantatif.github.io/scooterr-website`; update 
 
 ```
 scooterr/
-├── worker/                    # Cloudflare Worker API and Durable Object storage
 ├── public/
 │   ├── robots.txt
 │   ├── sitemap.xml
@@ -118,8 +107,6 @@ scooterr/
 │   │   ├── globals.css            # Tailwind theme, glows, and animations
 │   │   ├── layout.tsx             # SEO metadata, Open Graph, fonts
 │   │   ├── page.tsx               # Flagship single-page experience
-│   │   ├── robots.ts              # Robots configuration
-│   │   └── sitemap.ts             # Static XML sitemap
 │   ├── components/
 │   │   ├── BrandLogo.tsx          # Animated SCOOTERR emblem & tagline
 │   │   ├── Navbar.tsx             # Sticky blurred nav, audio toggle, mobile drawer
