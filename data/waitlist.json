@@ -1,0 +1,35 @@
+[
+  {
+    "id": "SCT-261399",
+    "timestamp": "2026-11-02T13:31:01.399Z",
+    "fullName": "Devendra Joshi",
+    "email": "devendra.test@example.com",
+    "phone": "+91 9320225603",
+    "city": "Mumbai",
+    "category": "Commercial Fleet Manager",
+    "fleetSize": "25 EV Scooters",
+    "notes": "Looking for battery swapping rollout near Andheri Saki Naka hub"
+  },
+  {
+    "id": "SCT-819864",
+    "timestamp": "2026-11-02T16:26:59.864Z",
+    "fullName": "Priya Sharma",
+    "email": "priya.sharma@example.com",
+    "phone": "+91 9820123456",
+    "city": "Mumbai",
+    "category": "Delivery Rider (Swiggy/Zomato)",
+    "fleetSize": "N/A",
+    "notes": "Testing form email dispatch to info@ferryautomotive.in"
+  },
+  {
+    "id": "SCT-640213",
+    "timestamp": "2026-11-02T18:04:00.212Z",
+    "fullName": "Atif Sawant",
+    "email": "sawantatif96@gmail.com",
+    "phone": "+91 9167389279",
+    "city": "Thane",
+    "category": "Delivery Rider (Swiggy/Zomato/Blinkit/Zepto)",
+    "fleetSize": "N/A",
+    "notes": ""
+  }
+]
