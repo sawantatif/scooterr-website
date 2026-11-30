@@ -57,14 +57,14 @@ export default function Navbar() {
           {/* Clean Desktop Navigation (Light theme) */}
           <nav className="hidden lg:flex flex-none items-center gap-0.5 px-3 py-2 rounded-full bg-slate-100 border border-slate-300/80 shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={handleNavClick}
                 className="px-2 py-1.5 text-[12px] xl:text-[14px] whitespace-nowrap font-medium text-slate-800 hover:text-[#075C35] hover:bg-slate-50 rounded-full transition-all duration-150"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -125,7 +125,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-40 bg-white/98 backdrop-blur-2xl lg:hidden flex flex-col pt-24 px-6 pb-8 animate-fadeIn border-b border-slate-200">
           <div className="flex flex-col gap-2 flex-1 overflow-y-auto">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={handleNavClick}
@@ -133,7 +133,7 @@ export default function Navbar() {
               >
                 <span>{link.name}</span>
                 <span className="text-xs text-[#075C35]">→</span>
-              </a>
+              </Link>
             ))}
           </div>
 

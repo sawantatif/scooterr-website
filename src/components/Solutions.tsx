@@ -14,6 +14,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { playTechClick } from "../utils/sound";
+import { withBasePath } from "@/lib/site-paths";
 
 interface SolutionItem {
   id: string;
@@ -35,7 +36,7 @@ const SOLUTIONS: SolutionItem[] = [
     shortDesc: "High-endurance electric scooters engineered for continuous commercial duty in Indian urban road conditions.",
     fullDesc: "Designed from the ground up for high daily mileage, heavy payload stability, and weather-proof reliability. With heavy-duty dual-disc braking, IP67 waterproof components, and instant acceleration to maneuver through Mumbai's dense traffic.",
     icon: Bike,
-    image: "/images/scooterr-branded-scooter-20261130-cutout.png",
+    image: withBasePath("/images/scooterr-branded-scooter-20261130-cutout.png"),
     stats: [
       { label: "Daily Uptime", value: "99.4%" },
       { label: "IP Rating", value: "IP67 Waterproof" },
@@ -55,7 +56,7 @@ const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Swap depleted batteries for 100% charged modular packs in under 90 seconds. Zero charging downtime.",
     fullDesc: "Our smart automated battery swapping stations eliminate the 4-6 hour wait required by standard plug-in EV chargers. Simply arrive, scan the secure dynamic QR code, swap your battery, and be back on the road in less time than it takes to fill petrol.",
     icon: BatteryCharging,
-    image: "/images/battery-swap-kiosk-20261130.png",
+    image: withBasePath("/images/battery-swap-kiosk-20261130.png"),
     stats: [
       { label: "Swap Time", value: "< 90 Seconds" },
       { label: "Battery Chemistry", value: "Smart Li-Ion" },
@@ -75,7 +76,7 @@ const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Empowering gig economy riders with zero upfront battery ownership cost and higher monthly savings.",
     fullDesc: "Targeted specifically for food, grocery, and e-commerce delivery executives (Swiggy, Zomato, Blinkit, Amazon, BigBasket, Zepto). By separating the vehicle from the expensive battery cost, riders enjoy low daily operational costs, zero maintenance worries, and higher daily earnings.",
     icon: ShoppingBag,
-    image: "/images/delivery-rider-20261130.png",
+    image: withBasePath("/images/delivery-rider-20261130.png"),
     stats: [
       { label: "Monthly Fuel Saved", value: "₹6,000 - ₹10,000+" },
       { label: "Battery Upfront Cost", value: "₹0 (As-a-Service)" },
@@ -95,7 +96,7 @@ const SOLUTIONS: SolutionItem[] = [
     shortDesc: "Host battery swap stations, expand franchise mobility, or electrify your enterprise campus.",
     fullDesc: "Partner with SCOOTERR to deploy smart swapping kiosks at petrol pumps, parking facilities, retail stores, or commercial hubs. Monetize idle commercial floor space while accelerating clean energy mobility in Mumbai.",
     icon: Building2,
-    image: "/images/battery-pack.jpg?v=20261126",
+    image: withBasePath("/images/battery-pack.jpg?v=20261126"),
     stats: [
       { label: "Space Needed", value: "Just 15-20 sq ft" },
       { label: "Power Standard", value: "Commercial 3-Phase" },

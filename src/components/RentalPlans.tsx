@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, ShieldCheck } from "lucide-react";
+import { withBasePath } from "@/lib/site-paths";
 
 const plans = [
   {
@@ -67,7 +68,7 @@ export default function RentalPlans() {
               <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-50 to-[#F8FAFC] sm:h-44">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(16,185,129,0.12),transparent_58%)]" />
                 <Image
-                  src="/images/scooterr-branded-scooter-20261130-cutout.png"
+                  src={withBasePath("/images/scooterr-branded-scooter-20261130-cutout.png")}
                   alt={`${plan.name} branded electric scooter`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 560px"

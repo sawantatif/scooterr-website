@@ -14,6 +14,7 @@ import {
   Clock
 } from "lucide-react";
 import { playPowerHum, playTechClick } from "@/utils/sound";
+import { apiUrl } from "@/lib/site-paths";
 
 export default function WaitlistPage() {
   const [formData, setFormData] = useState({
@@ -91,7 +92,7 @@ export default function WaitlistPage() {
     playTechClick(500, 0.08);
 
     try {
-      const res = await fetch("/api/waitlist", {
+      const res = await fetch(apiUrl("/api/waitlist"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

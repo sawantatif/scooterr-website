@@ -12,6 +12,7 @@ import {
   PackageCheck
 } from "lucide-react";
 import { playTechClick, playPowerHum } from "../utils/sound";
+import { withBasePath } from "@/lib/site-paths";
 
 const METRICS = [
   { value: "< 90s", label: "Rapid Battery Swap", sub: "Automated kiosk" },
@@ -190,7 +191,7 @@ export default function Hero() {
                 className="relative w-full h-full flex items-center justify-center z-10 select-none"
               >
                 <Image
-                  src="/images/scooterr-branded-scooter-20261130-cutout.png"
+                  src={withBasePath("/images/scooterr-branded-scooter-20261130-cutout.png")}
                   alt="SCOOTERR Commercial Electric Scooter"
                   fill
                   priority

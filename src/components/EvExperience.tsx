@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { playTechClick } from "../utils/sound";
+import { withBasePath } from "@/lib/site-paths";
 
 interface ShowcaseItem {
   id: string;
@@ -22,7 +23,7 @@ const SHOWCASE: ShowcaseItem[] = [
     category: "Proprietary Power",
     title: "Modular Swappable Battery Pack",
     subtitle: "High-density lithium chemistry with intelligent state-of-charge tracking",
-    image: "/images/battery-pack.jpg?v=20261126",
+    image: withBasePath("/images/battery-pack.jpg?v=20261126"),
     specs: [
       { label: "Chemistry", value: "Lithium-Ion NMC" },
       { label: "Nominal Voltage", value: "60V Swappable" },
@@ -36,7 +37,7 @@ const SHOWCASE: ShowcaseItem[] = [
     category: "Smart Infrastructure",
     title: "Automated Battery Swapping Kiosk",
     subtitle: "Under 90-second automated pack exchange with cryptographic QR authentication",
-    image: "/images/battery-swap-kiosk-20261130.png",
+    image: withBasePath("/images/battery-swap-kiosk-20261130.png"),
     specs: [
       { label: "Swap Duration", value: "< 90 Seconds" },
       { label: "Authentication", value: "Dynamic App QR" },
@@ -50,7 +51,7 @@ const SHOWCASE: ShowcaseItem[] = [
     category: "Gig Mobility",
     title: "Commercial Delivery Ergonomics",
     subtitle: "Tuned for 8-12 hour daily shifts across Mumbai traffic corridors",
-    image: "/images/delivery-rider-20261130.png",
+    image: withBasePath("/images/delivery-rider-20261130.png"),
     specs: [
       { label: "Payload Capacity", value: "150 kg Tested" },
       { label: "Seat Comfort", value: "High-Density Foam" },
@@ -64,7 +65,7 @@ const SHOWCASE: ShowcaseItem[] = [
     category: "Enterprise Fleet",
     title: "High-Capacity Fleet Hub Depot",
     subtitle: "Centralized fleet staging, diagnostics, and overnight balancing",
-    image: "/images/fleet-depot-20261130.png",
+    image: withBasePath("/images/fleet-depot-20261130.png"),
     specs: [
       { label: "Fleet Capacity", value: "Scalable Depots" },
       { label: "Remote Diagnostics", value: "Continuous 4G" },

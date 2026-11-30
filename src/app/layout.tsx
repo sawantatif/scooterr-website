@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { siteUrl, withBasePath } from "@/lib/site-paths";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://scooterr.in"),
+  metadataBase: new URL(siteUrl),
   title: "SCOOTERR — Farrrr...Se Nikal Jao | Electric Mobility & Battery Swapping Mumbai",
   description:
     "Mumbai's next-generation electric mobility ecosystem. High-uptime commercial electric two-wheelers, 90-second automated battery swapping, and turnkey fleet telematics for delivery riders.",
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
     title: "SCOOTERR — Farrrr...Se Nikal Jao | Electric Mobility & Battery Swapping",
     description:
       "Smarter mobility. Faster journeys. A cleaner tomorrow. Purpose-built commercial EVs with 90-second rapid battery swapping in Mumbai.",
-    url: "https://scooterr.in",
+    url: siteUrl,
     siteName: "SCOOTERR",
     images: [
       {
-        url: "/images/scooterr-branded-scooter-20261130-cutout.png",
+        url: withBasePath("/images/scooterr-branded-scooter-20261130-cutout.png"),
         width: 1200,
         height: 630,
         alt: "SCOOTERR Commercial Electric Scooter",
@@ -56,10 +57,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SCOOTERR — Farrrr...Se Nikal Jao",
     description: "Next-generation electric mobility & battery swapping ecosystem in Mumbai.",
-    images: ["/images/scooterr-branded-scooter-20261130-cutout.png"],
+    images: [withBasePath("/images/scooterr-branded-scooter-20261130-cutout.png")],
   },
   icons: {
-    icon: "/images/scooterr-emblem.png",
+    icon: withBasePath("/images/scooterr-emblem.png"),
   },
 };
 

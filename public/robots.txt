@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sawantatif.github.io/scooterr-website/sitemap.xml

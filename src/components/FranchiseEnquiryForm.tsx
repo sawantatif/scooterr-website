@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, LoaderCircle, ShieldCheck } from "lucide-react";
+import { apiUrl } from "@/lib/site-paths";
 
 type FormFields = {
   fullName: string;
@@ -46,7 +47,7 @@ export default function FranchiseEnquiryForm() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("/api/franchise", {
+      const response = await fetch(apiUrl("/api/franchise"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

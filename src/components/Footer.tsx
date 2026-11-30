@@ -35,14 +35,14 @@ export default function Footer() {
           {/* Quick Nav Links (Horizontal wrap, compact for mobile) */}
           <div className="flex flex-wrap lg:max-w-[250px] items-center gap-x-4 gap-y-2 text-xs font-medium">
             {quickLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => playTechClick(480, 0.04)}
                 className="text-slate-300 hover:text-[#B6F36B] transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
 

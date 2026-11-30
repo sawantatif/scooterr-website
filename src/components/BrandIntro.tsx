@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { playTechClick } from "../utils/sound";
+import { withBasePath } from "@/lib/site-paths";
 
 export default function BrandIntro() {
   const highlights = [
@@ -50,7 +51,7 @@ export default function BrandIntro() {
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg">
               <div className="relative aspect-[4/3] w-full bg-slate-100">
                 <Image
-                  src="/images/delivery-rider-20261130.png"
+                  src={withBasePath("/images/delivery-rider-20261130.png")}
                   alt="SCOOTERR Commercial Delivery Rider"
                   fill
                   className="object-cover"

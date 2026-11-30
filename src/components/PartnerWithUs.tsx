@@ -12,6 +12,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import { playTechClick, playPowerHum } from "../utils/sound";
+import { apiUrl } from "@/lib/site-paths";
 
 export default function PartnerWithUs() {
   const [partnerType, setPartnerType] = useState<"fleet" | "business">("fleet");
@@ -43,7 +44,7 @@ export default function PartnerWithUs() {
     setErrorMessage("");
 
     try {
-      const res = await fetch("/api/partner", {
+      const res = await fetch(apiUrl("/api/partner"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { withBasePath } from "@/lib/site-paths";
 
 interface BrandLogoProps {
   className?: string;
@@ -24,7 +25,7 @@ export default function BrandLogo({ className = "", size = "md", showScooter = f
       }`}>
         <div className={`relative ${isLarge ? "h-16 w-16" : isSmall ? "h-8 w-8" : "h-8 w-8 sm:h-11 sm:w-11"}`}>
           <Image
-            src="/images/scooterr-emblem.png"
+            src={withBasePath("/images/scooterr-emblem.png")}
             alt="FERR-E"
             fill
             sizes="(max-width: 639px) 32px, 44px"
@@ -44,7 +45,7 @@ export default function BrandLogo({ className = "", size = "md", showScooter = f
       {showScooter && (
         <div className="relative h-[68px] w-[78px] shrink-0 sm:h-24 sm:w-[110px] lg:h-[90px] lg:w-[110px]">
           <Image
-            src="/images/scooterr-navbar-vertical.png"
+            src={withBasePath("/images/scooterr-navbar-vertical.png")}
             alt="SCOOTERR — Farrrr...Se Nikal Jao"
             fill
             sizes="(max-width: 639px) 78px, (max-width: 1023px) 110px, 110px"
