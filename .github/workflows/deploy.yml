@@ -39,8 +39,8 @@ jobs:
 
       - name: Build static site
         env:
-          NEXT_PUBLIC_BASE_PATH: /scooterr-website
-          NEXT_PUBLIC_SITE_URL: https://sawantatif.github.io/scooterr-website
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://scooterr.in
           NEXT_TELEMETRY_DISABLED: 1
         run: npm run build
 
